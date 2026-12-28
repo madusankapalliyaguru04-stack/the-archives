@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Archives Galle Fort</title>
+<meta name="description" content="Restaurant and cocktail bar at 106 Pedlar Street, Galle Fort. Walk-ins only, every day from 11 am to 10 pm. See the full menu, the cocktails and how to find us.">
+<!-- Remove this line when the restaurant approves the site and it becomes the official one. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a080e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Archives Galle Fort">
+<meta property="og:description" content="Restaurant and cocktail bar in Galle Fort. No reservations. Just walk in.">
+<meta property="og:url" content="https://madusankapalliyaguru04-stack.github.io/the-archives/">
+<meta property="og:image" content="https://madusankapalliyaguru04-stack.github.io/the-archives/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#walk">The Archives</a>
+  <nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#cocktails">Cocktails</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Walk in -->
+  <section class="walk" id="walk" aria-label="Walk in to The Archives">
+    <div class="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="veil" aria-hidden="true"></div>
+
+      <div class="cap cap-title" data-from="-1" data-to=".11">
+        <h1>The Archives</h1>
+        <p class="lead">Restaurant and cocktail bar at 106 Pedlar Street, Galle Fort</p>
+        <p class="status" id="status">Open every day, 11 am to 10 pm</p>
+      </div>
+
+      <div class="cap cap-low" data-from=".30" data-to=".46">
+        <h2>No reservations. Just walk in.</h2>
+        <p>Tables go to whoever arrives first, every day from 11 am to 10 pm.</p>
+      </div>
+
+      <div class="cap cap-low right" data-from=".57" data-to=".74">
+        <h2>Twelve house cocktails</h2>
+        <p>Arrack with turmeric, rum with pandan, vodka with Earl Grey.</p>
+        <a class="btn" href="#cocktails">See the shelf</a>
+      </div>
+
+      <div class="cap cap-low" data-from=".87" data-to="2">
+        <h2>Or sit out in the courtyard</h2>
+        <p>Feeling the heat? It is air-conditioned inside.</p>
+        <a class="btn" href="#menu">Read the menu</a>
+      </div>
+
+      <p class="cue" id="cue" aria-hidden="true">Scroll to walk in</p>
+    </div>
+  </section>
+
+  <!-- Plates -->
+  <section class="plates" id="kitchen">
+    <div class="wrap">
+      <h2>Four plates to start with</h2>
+      <p class="intro">Local flavours cooked alongside dishes from further away. These are the ones guests bring up again and again.</p>
+      <div class="plate-row" id="plates"></div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <h2 class="vh">Menu</h2>
+        <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
+        <div class="tools">
+          <label class="find"><span class="vh">Find a dish or drink</span>
+            <input id="find" type="search" placeholder="Find a dish or drink" autocomplete="off"></label>
+          <label class="vat"><input id="vat" type="checkbox"><span class="sw" aria-hidden="true"></span><span>Add 18% VAT</span></label>
+        </div>
+      </div>
+      <p class="note" id="note"></p>
+      <div class="sheet" id="sheet" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Cocktails -->
+  <section class="bar" id="cocktails">
+    <div class="wrap">
+      <div class="bar-top">
+        <div>
+          <h2>The cocktail shelf</h2>
+          <p class="intro">Pick a glass.</p>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filter by spirit"></div>
+      </div>
+      <div class="shelf" id="shelf"></div>
+      <div class="pour" id="pour" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Real photos, shown through Instagram's own embed. Change a post by changing its link. -->
+  <section class="insta" id="photos">
+    <div class="wrap">
+      <h2>Seen on Instagram</h2>
+      <div class="posts" id="posts">
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgsOtfMSZR9/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DgsOtfMSZR9/" target="_blank" rel="noopener">See this plate on Instagram</a></blockquote>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWvE0Dpis7N/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DWvE0Dpis7N/" target="_blank" rel="noopener">Watch the front doors on Instagram</a></blockquote>
+        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZUNJTwi-QK/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DZUNJTwi-QK/" target="_blank" rel="noopener">See this plate on Instagram</a></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rooms -->
+  <section class="rooms" id="rooms">
+    <div class="mural" id="mural" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="room-card">
+        <h2>Stay upstairs</h2>
+        <p>There are a few guest rooms above the restaurant, with air conditioning, private bathrooms and Wi-Fi. Dinner is a staircase away.</p>
+        <a class="btn dark" href="https://www.booking.com/hotel/lk/the-archives-galle-fort-restaurant-amp-cocktail-bar.html" target="_blank" rel="noopener">Check room dates</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit" id="visit">
+    <div class="wrap visit-grid">
+      <div>
+        <h2>Come by</h2>
+        <address>
+          106 Pedlar Street<br>Galle Fort, Galle 80000<br>Sri Lanka
+        </address>
+        <dl>
+          <div><dt>Open</dt><dd>Every day, 11 am to 10 pm</dd></div>
+          <div><dt>Tables</dt><dd>Walk-ins only, first come, first served</dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+94770680267">+94 77 068 0267</a></dd></div>
+          <div><dt>Paying</dt><dd>Cards and contactless</dd></div>
+          <div><dt>Eating</dt><dd>Vegetarian, vegan and halal options</dd></div>
+          <div><dt>Parking</dt><dd>On the street</dd></div>
+          <div><dt>Reviews</dt><dd>4.8 on Google from 604 reviews</dd></div>
+        </dl>
+        <div class="acts">
+          <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=The+Archives+Galle+Fort%2C+106+Pedlar+St%2C+Galle" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn ghost" href="https://www.instagram.com/thearchivesgallefort/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Map showing The Archives on Pedlar Street, Galle Fort" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=The%20Archives%20Galle%20Fort%2C%20106%20Pedlar%20St%2C%20Galle&z=17&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="big">The Archives</p>
+    <p class="small">106 Pedlar Street, Galle Fort</p>
+    <!-- Remove this line when the restaurant approves the site. -->
+    <p class="concept" id="concept">Design concept prepared for The Archives. This is not the restaurant's official website.</p>
+  </div>
+</footer>
+
+<div class="dock" aria-label="Quick actions">
+  <a href="#menu">Menu</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=The+Archives+Galle+Fort%2C+106+Pedlar+St%2C+Galle" target="_blank" rel="noopener">Directions</a>
+  <a href="tel:+94770680267">Call</a>
+</div>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>
