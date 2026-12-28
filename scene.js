@@ -93,19 +93,21 @@
 
   /* ---------- Materials ---------- */
   const mat = (color, o) => new T.MeshStandardMaterial(Object.assign({ color, roughness: .7, metalness: 0 }, o));
+  /* cloth, paint and leaves have no shine, so they use a much cheaper material */
+  const matte = (color, o) => { const p = Object.assign({ color }, o); delete p.roughness; delete p.metalness; return new T.MeshLambertMaterial(p); };
   const lit = (color, o) => new T.MeshBasicMaterial(Object.assign({ color, toneMapped: true }, o));
   const m = {
     red: mat("#8c0d15", { roughness: .42 }), redTrim: mat("#9d141c", { roughness: .35 }),
-    ink: mat("#151d20", { roughness: .62 }), inkTrim: mat("#1d272a", { roughness: .5 }),
-    white: mat("#d8cfbd", { roughness: .55 }), door: mat("#cfc6b5", { roughness: .45 }), ceil: mat("#b9ab92", { roughness: .9 }),
-    velvet: mat("#a50f1c", { roughness: .86 }), velvetDark: mat("#6d0912", { roughness: .9 }),
+    ink: matte("#1e292c", { roughness: .62 }), inkTrim: matte("#2e3c40", { roughness: .5 }),
+    white: mat("#d8cfbd", { roughness: .55 }), door: mat("#cfc6b5", { roughness: .45 }), ceil: matte("#b9ab92", { roughness: .9 }),
+    velvet: matte("#a50f1c", { roughness: .86 }), velvetDark: matte("#6d0912", { roughness: .9 }),
     brass: mat("#c0924a", { metalness: 1, roughness: .26 }), black: mat("#0c0d0e", { roughness: .4, metalness: .4 }),
     marble: mat("#ffffff", { map: marble, roughness: .22 }), wood: mat("#2c170d", { roughness: .4 }), woodRed: mat("#3c1d10", { roughness: .45 }),
-    weave: mat("#ffffff", { map: weave, roughness: .9 }), floral: mat("#ffffff", { map: garden, roughness: .9 }),
+    weave: matte("#ffffff", { map: weave, roughness: .9 }), floral: matte("#ffffff", { map: garden, roughness: .9 }),
     pane: mat("#ffe3b8", { transparent: true, opacity: .13, roughness: .05, metalness: .2, depthWrite: false }),
     glass: mat("#ffffff", { transparent: true, opacity: .24, roughness: .04, metalness: .3, depthWrite: false }),
     warm: lit("#ffd9a0"), cove: lit("#ffe08a"), amber: lit("#ffae52"), flame: lit("#ffcf7a"),
-    garden: mat("#d8d5c8", { roughness: .95 }), pave: mat("#8d8a82", { roughness: .95 }), iron: mat("#e8e6dd", { roughness: .5 }), pot: mat("#1b1f20", { roughness: .6 })
+    garden: matte("#d8d5c8", { roughness: .95 }), pave: matte("#8d8a82", { roughness: .95 }), iron: matte("#e8e6dd", { roughness: .5 }), pot: mat("#1b1f20", { roughness: .6 })
   };
 
   /* ---------- Building helpers ---------- */
@@ -184,7 +186,7 @@
   for (const [z, l] of [[-3.68, 5.1], [-9.33, 5.16]]) {
     const c = add(new T.PlaneGeometry(5.8, l + .3), lit("#ffffff", { map: tray }), 0, HH + .34, z); c.rotation.x = Math.PI / 2;
     for (const s of [-1, 1]) { box(.05, .05, l, m.cove, s * 2.86, HH + .09, z); box(5.7, .05, .05, m.cove, 0, HH + .09, z + s * l / 2); }
-    const lip = mat("#e8c98c", { roughness: .9, emissive: "#ffc65c", emissiveIntensity: .42 });
+    const lip = matte("#e8c98c", { roughness: .9, emissive: "#ffc65c", emissiveIntensity: .42 });
     for (const s of [-1, 1]) { box(.06, .46, l + .3, lip, s * 2.92, HH + .17, z); box(5.9, .46, .06, lip, 0, HH + .17, z + s * (l / 2 + .1)); }
   }
 
@@ -272,7 +274,7 @@
   { const p = add(new T.PlaneGeometry(16, 8.8), m.pave, 0, 0, BACK - 4.5, yard); p.rotation.x = -Math.PI / 2; const l = []; for (let x = -7.5; x < 8; x += .9) l.push([x, .004, BACK - 4.5, 0, 0, 0, [.02, .004, 8.8]]); for (let z = -1; z > -9; z -= .9) l.push([0, .004, BACK + z, 0, 0, 0, [16, .004, .02]]); many(new T.BoxGeometry(1, 1, 1), mat("#5b5953", { roughness: 1 }), l, yard); }
   box(16, 2.7, .3, m.garden, 0, 1.35, BACK - 8.7, yard); box(16.2, .1, .42, m.garden, 0, 2.74, BACK - 8.7, yard);
   const leafG = (() => { const s = new T.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(.11, .35, 0, 1); s.quadraticCurveTo(-.11, .35, 0, 0); const g = new T.ShapeGeometry(s, 5), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setZ(i, y * y * .34 + Math.abs(p.getX(i)) * .4); } g.computeVertexNormals(); return g; })();
-  const leafM = mat("#ffffff", { roughness: .55, side: T.DoubleSide });
+  const leafM = matte("#ffffff", { roughness: .55, side: T.DoubleSide });
   const broadG = (() => { const s = new T.Shape(); s.moveTo(0, 0); s.bezierCurveTo(.3, .16, .26, .7, 0, 1); s.bezierCurveTo(-.26, .7, -.3, .16, 0, 0); const g = new T.ShapeGeometry(s, 8), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setZ(i, y * y * .5 + Math.abs(p.getX(i)) * .55); } g.computeVertexNormals(); return g; })();
   const greens = ["#2f6b35", "#1f5130", "#4a8a3c", "#6aa147", "#285f3c", "#88b556"];
   { const l = [], b = [];
@@ -318,8 +320,14 @@
 
   /* mirror copy, seen through the polished floor */
   const mirror = room.clone(true); mirror.scale.y = -1; scene.add(mirror);
-  mirror.traverse(o => { o.castShadow = false; });
-  const mLeaves = leaves.map(l => { const c = l.p.clone(true), g = new T.Group(); g.scale.y = -1; g.add(c); scene.add(g); return c; });
+  const dull = new Map();
+  const simple = o => {
+    o.castShadow = false; const k = o.material; if (!k || !k.isMeshStandardMaterial) return;
+    if (!dull.has(k)) dull.set(k, new T.MeshLambertMaterial({ color: k.color, map: k.map, transparent: k.transparent, opacity: k.opacity, emissive: k.emissive, emissiveMap: k.emissiveMap, emissiveIntensity: k.emissiveIntensity, side: k.side, depthWrite: k.depthWrite }));
+    o.material = dull.get(k);
+  };
+  mirror.traverse(simple);
+  const mLeaves = leaves.map(l => { const c = l.p.clone(true), g = new T.Group(); c.traverse(simple); g.scale.y = -1; g.add(c); scene.add(g); return c; });
 
   /* ---------- The walk ---------- */
   const V = (x, y, z) => new T.Vector3(x, y, z);
@@ -336,11 +344,11 @@
   const pos = V(0, 0, 0), look = V(0, 0, 0);
   const at = p => { let i = 0; while (i < path.length - 2 && p > path[i + 1][0]) i++; const a = path[i], b = path[i + 1], t = smooth(a[0], b[0], p); pos.lerpVectors(a[1], b[1], t); look.lerpVectors(a[2], b[2], t); };
 
-  let W = 0, H = 0, tall = false, want = 0, now = 0, mx = 0, my = 0, px = 0, py = 0, seen = true, ready = false;
+  let W = 0, H = 0, tall = false, want = 0, now = 0, mx = 0, my = 0, px = 0, py = 0, seen = true, ready = false, last = 0, avg = 16, frames = 0, quality = 1;
   const size = () => {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
     if (w === W && Math.abs(h - H) < 2) return; W = w; H = h; tall = W / H < 1;
-    gl.setPixelRatio(Math.min(devicePixelRatio || 1, W < 700 ? 1.4 : 1.6)); gl.setSize(W, H, false);
+    gl.setPixelRatio(Math.min(devicePixelRatio || 1, W < 700 ? 1.4 : 1.5) * quality); gl.setSize(W, H, false);
     cam.aspect = W / H; cam.fov = tall ? 60 : W / H < 1.4 ? 54 : 48; cam.updateProjectionMatrix();
   };
   const progress = () => { const span = walk.offsetHeight - innerHeight; want = calm ? .09 : clamp((scrollY - walk.offsetTop) / Math.max(span, 1)); };
@@ -364,8 +372,19 @@
     gl.render(scene, cam);
     if (!ready) { ready = true; canvas.classList.add("on"); }
   };
+  /* On a slow phone or laptop, draw fewer pixels until the walk is smooth again. */
+  const pace = dt => {
+    if (dt > 250) { frames = 0; avg = 16; return; }
+    avg += (dt - avg) * .06; frames++;
+    if (frames > 40 && avg > 25 && quality > .7) { quality *= .88; frames = 0; avg = 16; W = 0; size(); }
+  };
   const loop = t => {
-    if (seen && !document.hidden) { now += (want - now) * .085; if (Math.abs(want - now) < .0002) now = want; px += (mx - px) * .05; py += (my - py) * .05; captions(); draw(t); }
+    const dt = t - last; last = t;
+    if (seen && !document.hidden) {
+      pace(dt); const d = Math.min(dt, 100), k = 1 - Math.exp(-d * .0053), j = 1 - Math.exp(-d * .0031);
+      now += (want - now) * k; if (Math.abs(want - now) < .0002) now = want;
+      px += (mx - px) * j; py += (my - py) * j; captions(); draw(t);
+    }
     if (!calm) requestAnimationFrame(loop);
   };
   addEventListener("scroll", progress, { passive: true });
@@ -375,7 +394,7 @@
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); canvas.classList.remove("on"); still(); });
 
   /* For making the share picture: Archives3D.snap(progress) draws one exact frame. */
-  window.Archives3D = { snap(p) { size(); now = want = p; px = py = 0; captions(); draw(0); return gl.info.render; } };
+  window.Archives3D = { snap(p) { size(); now = want = p; px = py = 0; captions(); draw(0); return gl.info.render; }, get quality() { return quality; } };
   size(); progress(); now = want; captions();
   requestAnimationFrame(loop);
 })();
